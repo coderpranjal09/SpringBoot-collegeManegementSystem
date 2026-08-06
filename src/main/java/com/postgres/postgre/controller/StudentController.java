@@ -3,14 +3,16 @@ package com.postgres.postgre.controller;
 import com.postgres.postgre.dto.StudentDto;
 import com.postgres.postgre.entity.Response;
 import com.postgres.postgre.entity.Student;
+import com.postgres.postgre.entity.User;
 import com.postgres.postgre.service.StudentSerivce;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/admin/students")
+@RequestMapping("/students")
 public class StudentController {
 
     private final StudentSerivce studentSerivce;
@@ -25,9 +27,10 @@ public class StudentController {
     };
 
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Student> getByid(@PathVariable long id){
-        return  ResponseEntity.ok(studentSerivce.getById(id));
+    @GetMapping("/myProfile")
+    public ResponseEntity<Student> getByid(){
+        User user =(User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return  ResponseEntity.ok(studentSerivce.getById(user.getId()));
     }
 
 
@@ -51,4 +54,6 @@ public class StudentController {
     public StudentDto findbyEmail(@PathVariable String email){
         return studentSerivce.findByEmail(email);
     }
+
+
 }

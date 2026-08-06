@@ -19,6 +19,8 @@ target/
 *.iml
 *.ipr
 
+### Spring Boot Local Configuration ###
+src/main/resources/application.properties
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
